@@ -1,4 +1,4 @@
-FROM microsoft.com
+FROM mcr.microsoft.com/playwright:v1.66.0-noble
 
 # Install AWS CLI v2
 RUN apt-get update && apt-get install -y curl unzip && \
