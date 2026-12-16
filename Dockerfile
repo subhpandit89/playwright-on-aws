@@ -1,6 +1,18 @@
-FROM mcr.microsoft.com/playwright:v1.66.0-noble
+FROM microsoft.com
+
+# Install AWS CLI v2
+RUN apt-get update && apt-get install -y curl unzip && \
+    curl "https://amazonaws.com" -o "awscliv2.zip" && \
+    unzip -q awscliv2.zip && \
+    ./aws/install && \
+    rm -rf awscliv2.zip ./aws && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+
+
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
-CMD ["npm", "test"]
+
+RUN chmod +x run-tests.sh
+CMD ["./run-tests.sh"]

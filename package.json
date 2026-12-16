@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "npx playwright test tests/toolshop.spec.ts --project=chromium"
+    "test": "npx playwright test tests/toolshop.spec.ts --project=chromium --workers=1"
   },
   "keywords": [],
   "type": "commonjs",
